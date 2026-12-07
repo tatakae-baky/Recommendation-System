@@ -23,6 +23,11 @@ app.include_router(items.router)
 app.include_router(metrics.router)
 
 
+@app.get("/ping", tags=["health"])
+def ping():
+    return {"status": "ok"}
+
+
 @app.get("/health", tags=["health"])
 def health_check():
     return {

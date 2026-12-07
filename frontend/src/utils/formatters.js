@@ -18,6 +18,13 @@ export function formatScore(value, digits = 3) {
   return numeric.toFixed(digits);
 }
 
+export function formatElapsed(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
 export function compactId(value) {
   if (value === null || value === undefined) return "";
   const text = String(value);

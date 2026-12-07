@@ -76,6 +76,7 @@ The similar-user export currently uses a different customer-index set from the h
 
 ## Backend API
 
+- `GET /ping`
 - `GET /health`
 - `GET /customers`
 - `GET /recommendations/{customer_idx}`
@@ -85,3 +86,14 @@ The similar-user export currently uses a different customer-index set from the h
 - `GET /users/{customer_idx}/similar`
 - `GET /users/{customer_idx}/taste-summary`
 - `GET /metrics`
+
+## Deployment Notes
+
+The demo API runs on Render's free tier, which sleeps after a period of inactivity. The frontend starts waking the API as soon as the page loads and shows a short explanation if the first request is slow.
+
+To keep the free instance awake, point a free uptime monitor at `GET /ping` (not `/health`, which loads the full dataset):
+
+- cron-job.org: every 10 minutes
+- UptimeRobot: every 5 minutes
+
+URL: `https://<your-render-service>.onrender.com/ping`

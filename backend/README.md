@@ -25,6 +25,7 @@ npm run dev:reload
 
 ## Endpoints
 
+- `GET /ping` (lightweight uptime check, no data loading)
 - `GET /health`
 - `GET /customers`
 - `GET /recommendations/{customer_idx}`
